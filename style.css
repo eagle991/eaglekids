@@ -15,3 +15,25 @@
 .crop-overlay{position:fixed;inset:0;background:#151811d9;z-index:101;display:grid;place-items:center;padding:12px;overflow:auto}.crop-box{max-width:560px;width:100%;background:#fffdf9;padding:18px;max-height:92vh;overflow:auto}.crop-box h2{font-size:24px}.crop-box canvas{display:block;width:min(100%,255px);height:auto;max-height:46vh;object-fit:contain;touch-action:none;cursor:grab;margin:auto;border:2px solid #282d26}.crop-box canvas:active{cursor:grabbing}.crop-box label input{padding:0}
 .zoom-slider{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#fff;padding:6px 12px;color:#242a24;z-index:2;width:min(240px,70vw);margin:0}.zoom-slider input{padding:0}
 
+
+/* v7: compact filter disclosure, clear product media, keyboard navigation */
+.filters summary{cursor:pointer;font-size:16px;font-weight:650;padding:8px 0;list-style-position:inside}
+.filters summary span{font-size:11px;font-weight:400;color:var(--muted);white-space:nowrap}
+.filters .filterFields{padding-top:8px}
+.searchbar{margin-bottom:20px}
+.detail-media{min-width:0}
+.productGallery{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 0}
+.productGallery button{flex:1;font-size:12px;padding:12px 8px;border-color:#ccc7bd;background:transparent}
+.productGallery button[aria-pressed="true"]{background:var(--accent);color:white;border-color:var(--accent)}
+:focus-visible{outline:2px solid #78512f;outline-offset:3px}
+.card .heart:focus-visible{outline-offset:1px}
+@media(max-width:580px){
+ .filters{display:block;padding:9px 12px}
+ .filters .filterFields{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+ .filters summary{min-height:44px;display:flex;align-items:center;justify-content:space-between}
+ .filters summary::before{content:"＋";margin-right:7px}
+ .filters[open] summary::before{content:"−"}
+ .searchbar{margin-bottom:10px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .searchbar input,.searchbar select{min-width:0;width:100%;font-size:14px;padding:11px 6px}
+ .actions button,.dialogtop button{min-height:44px}
+}
