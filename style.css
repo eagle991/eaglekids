@@ -37,3 +37,10 @@
  .searchbar input,.searchbar select{min-width:0;width:100%;font-size:14px;padding:11px 6px}
  .actions button,.dialogtop button{min-height:44px}
 }
+
+/* v9: explicit buyer journey actions, focus and touch-friendly cart controls */
+.detail-actions,.checkout-actions{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:12px 0}
+.detail-actions button,.checkout-actions button{min-height:44px;flex:1}
+.qty button{min-width:36px;min-height:36px}
+#continue{min-height:44px}
+@media(max-width:580px){.detail-actions,.checkout-actions{display:grid;grid-template-columns:1fr}.qty button{min-width:44px;min-height:44px}}
