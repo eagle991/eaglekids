@@ -1,0 +1,35 @@
+name: eaglekids 10 visual QA only (non-deploying)
+on:
+  push:
+    branches:
+      - qa/eaglekids-10-visual
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Confirm exact reviewed candidate and baseline
+        shell: bash
+        run: |
+          sha256sum -c qa-source.sha256
+          test "$(sha256sum qa-source.sha256 | cut -d' ' -f1)" = "0ea04ea00adadbb105b93ed411e36957ab164a6178f52a3f0594b5569627ff23"
+          mkdir -p "$RUNNER_TEMP/eagle-base"
+          git archive 195ffdab4d12196944785034657539386ffa5a4e | tar -xf - -C "$RUNNER_TEMP/eagle-base"
+      - name: Use standard runner browser and Playwright library
+        shell: bash
+        run: |
+          CHROME="$(command -v google-chrome || command -v chromium || true)"
+          test -n "$CHROME"
+          "$CHROME" --version
+          echo "QA_CHROME=$CHROME" >> "$GITHUB_ENV"
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --prefix "$RUNNER_TEMP/eagle-qa-deps" --no-package-lock --ignore-scripts playwright@1.62.1
+          echo "NODE_PATH=$RUNNER_TEMP/eagle-qa-deps/node_modules" >> "$GITHUB_ENV"
+      - name: Actual synthetic browser regression and screenshots
+        shell: bash
+        run: node qa/visual.cjs "$RUNNER_TEMP/eagle-base" "$GITHUB_WORKSPACE" eaglekids
