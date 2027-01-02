@@ -101,6 +101,6 @@
   });
   update();
   if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('./sw.js?v=11', {updateViaCache:'none'}).catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=11.1', {updateViaCache:'none'}).catch(() => {});
   }
 })();
