@@ -150,3 +150,16 @@ footer{padding:22px 0;margin-top:45px;border-color:#d8e0d5;color:#53675a}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 @media (min-width:351px) and (max-width:580px){.actions #cart span{display:inline}}
+
+/* Install: always visible top corner; inline instructions, no forced browser prompt. */
+header {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand nav actions install";align-items:center;gap:12px;}
+header>.brand{grid-area:brand;} header>nav{grid-area:nav;} header>.actions{grid-area:actions;} header>#install{grid-area:install;justify-self:end;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;background:#e8c18a;color:#243b31;border:1px solid #bc9a65;border-radius:9px;padding:10px 12px;font-size:12px;font-weight:800;white-space:normal;line-height:1.15;max-width:100%;text-align:center;}
+#install svg{width:20px;height:20px;flex:0 0 auto;} #install:disabled{opacity:.74;} #install span{max-width:100%;overflow-wrap:normal;}
+#install-help[hidden],#install-here[hidden]{display:none!important;} .install-panel{min-width:0;margin:0 0 18px;border:1px solid #b8cdbb;background:#f0f3eb;border-radius:15px;padding:clamp(14px,2vw,24px);}
+.install-panel .row.spread{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;} .install-panel h2{margin:0;} #install-state{background:#e0eae0;color:#254238;border-radius:9px;padding:12px 14px;}
+.install-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;} .install-steps>div{background:#fff;border:1px solid #cad7c8;border-radius:10px;padding:14px;min-width:0;} .install-steps h3{margin:0 0 8px;color:#294a3b;} .install-steps p{margin:0 0 10px;} .install-steps .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+#install-link{color:#254e3e;overflow-wrap:anywhere;max-width:100%;font-size:13px;} #install-here,#install-copy,#install-close{min-height:44px;max-width:100%;white-space:normal;} #install-here{margin:0 0 8px;background:#254e3e;color:white;}
+@media (min-width:1151px){header>nav{flex-wrap:nowrap;gap:3px;justify-content:center;}header>nav button{padding:8px 7px;font-size:13px;min-height:44px;}}
+@media (max-width:1150px){header{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand actions install" "nav nav nav";gap:8px;} header>nav{width:100%;}}
+@media (max-width:850px){header{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand install" "nav nav" "actions actions";} header>.actions{justify-content:flex-end;}header>#install{font-size:12px;max-width:190px;padding:8px 10px;} .install-steps{grid-template-columns:minmax(0,1fr);} }
+@media (max-width:350px){header>#install{font-size:11px;max-width:144px;gap:4px;padding:7px 8px;}#install svg{width:17px;height:17px;} }
